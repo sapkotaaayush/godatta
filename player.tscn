@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7m4brihaiarm"]
+
+[ext_resource type="Texture2D" uid="uid://pgamhbixw6ah" path="res://ufoGreen.png" id="1_xqtcx"]
+
+[node name="Player" type="RigidBody2D"]
+position = Vector2(560, 256)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_xqtcx")
