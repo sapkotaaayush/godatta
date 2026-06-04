@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ccjcvdjixu0u6"]
+
+[ext_resource type="Script" uid="uid://bk7dsh0syvtox" path="res://background.gd" id="1_splo0"]
+[ext_resource type="Texture2D" uid="uid://1fl3adfrs511" path="res://purple.png" id="2_3wsy0"]
+[ext_resource type="PackedScene" uid="uid://c7m4brihaiarm" path="res://player.tscn" id="3_0mc0f"]
+[ext_resource type="PackedScene" uid="uid://f1vm2yyvlx4b" path="res://maze.tscn" id="3_xehqc"]
+
+[node name="MyLevel" type="Node2D" unique_id=384264939]
+script = ExtResource("1_splo0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=637887636]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1879475765]
+z_index = -1
+offset_left = -169.0
+offset_top = -94.0
+offset_right = 1222.0
+offset_bottom = 726.0
+texture = ExtResource("2_3wsy0")
+stretch_mode = 1
+
+[node name="Player" parent="." unique_id=586633820 instance=ExtResource("3_0mc0f")]
+
+[node name="maze" parent="." unique_id=1477218694 instance=ExtResource("3_xehqc")]
+z_index = -1
+position = Vector2(484, 275)
+
+[connection signal="body_exited" from="maze" to="." method="_on_maze_body_exited"]
